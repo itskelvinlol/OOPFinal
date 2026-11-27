@@ -22,6 +22,12 @@ namespace OOPFinal {
             Thread.Sleep(delay);
         }
 
+        protected void dramaticPause() {
+            broadcastMsg2(".");
+            broadcastMsg2(".");
+            broadcastMsg2(".");
+        }
+
         public abstract PlayResult ExecutePlay(string defensiveCoverage);
     }
 }

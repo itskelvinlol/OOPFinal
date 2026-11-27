@@ -36,9 +36,7 @@ namespace OOPFinal {
                 else if (roll <= 85) {
                     broadcastMsg("In the pocket.");
                     broadcastMsg("And he throws");
-                    broadcastMsg2(".");
-                    broadcastMsg2(".");
-                    broadcastMsg2(".");
+                    dramaticPause();
                     broadcastMsg("JUSTIN JEFFERSON CATCHES THE PASS IN THE END ZONE! TOUCHDOWN!");
                     PlayResult tdResult = new PlayResult(30, 5, true, "Touchdown by the offense.");
                     tdResult.TouchdownScored = true;
@@ -53,10 +51,29 @@ namespace OOPFinal {
                     return new PlayResult(yards, 5, true, $"Completed pass for {yards} yards. Receiver runs out of bounds to stop the clock.");
                 }
             } else {
-        // 5. Incomplete pass.        
-                
+        // 5. Everything else       
+                if (roll <= 45) {
+                    broadcastMsg("He fires towards the sideline");
+                    dramaticPause();
+                    broadcastMsg("Swatted by the cornerback! Incomplete!");
+                    return new PlayResult(0, 4, false, "Incomplete pass. The clock stops");
+                } else if (roll <= 55) {
+                    broadcastMsg("He tries to force it into triple coverage");
+                    dramaticPause();
+                    broadcastMsg("PICKED OFF! Defensive back jumps the route and it was intercepted!");
+                    PlayResult pickResult = new PlayResult(0, 4, true, "Intercepted by the defense.");
+                    pickResult.Turnover = true;
+                    return pickResult;
+                } else {
+                    int yards = _rng.Next(4, 9);
+                    broadcastMsg("Addison and Jefferson are covered tight by the defense.");
+                    dramaticPause();
+                    broadcastMsg("He throws a quick slant to the middle.");
+                    broadcastMsg($"Caught! By TJ Hockenson and immediately is down in-bounds! Gains {yards} yards.");
+                    broadcastMsg("The clock is ticking!");
+                    return new PlayResult(yards, 6, false, $"Completed pass for {yards} yards.");
+                }
             }
-        
         }
     }
 }
