@@ -1,0 +1,5 @@
+C:\Users\Kelvin\Desktop\school\OOPFinal\obj\Debug\net9.0\OOPFinal.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Kelvin\Desktop\school\OOPFinal\obj\Debug\net9.0\OOPFinal.AssemblyInfoInputs.cache
+C:\Users\Kelvin\Desktop\school\OOPFinal\obj\Debug\net9.0\OOPFinal.AssemblyInfo.cs
+C:\Users\Kelvin\Desktop\school\OOPFinal\obj\Debug\net9.0\OOPFinal.csproj.CoreCompileInputs.cache
+C:\Users\Kelvin\Desktop\school\OOPFinal\obj\Debug\net9.0\OOPFinal.sourcelink.json

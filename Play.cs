@@ -22,10 +22,10 @@ namespace OOPFinal {
             Thread.Sleep(delay);
         }
 
-        protected void dramaticPause() {
-            broadcastMsg2(".");
-            broadcastMsg2(".");
-            broadcastMsg2(".");
+        protected void dramaticPause(int delay = 300) {
+            broadcastMsg2(".", delay);
+            broadcastMsg2(".", delay);
+            broadcastMsg2(".", delay);
         }
 
         public abstract PlayResult ExecutePlay(string defensiveCoverage);

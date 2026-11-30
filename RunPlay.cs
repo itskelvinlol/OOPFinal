@@ -5,17 +5,63 @@ namespace OOPFinal {
         private static Random _rng = new Random();
         public RunPlay() : base("Inside/Outside Zone Run") {
         }
-    }
+
+        public override PlayResult ExecutePlay(string defensiveCoverage) {
 
     // ExecutePlay
-
+        broadcastMsg("The offense lines up in a single-back formation.");
+        broadcastMsg("The quarterback takes the snap.");
+        dramaticPause();
+        broadcastMsg("Hand off to Jones, looking for the cutback lane...");
+        dramaticPause();
         // RNG
+        int roll = _rng.Next(1, 101);
 
         // 1. Rare disaster: fumble.
+        if (roll <= 4) {
+                broadcastMsg("He runs through");
+                broadcastMsg("AND THE BALL IS LOOSE!");
+                dramaticPause();
+                broadcastMsg("THE DEFENSE RECOVERS THE BALL!");
 
-        // 2. Defense runs a blitz. Minimal yardage gain.
+                PlayResult fumbleResult = new PlayResult(0, 5, true, "Fumble! The defense recovers the ball.");
+                fumbleResult.Turnover = true;
+                return fumbleResult;
+            } 
+                // 2. Defense runs a blitz. Minimal yardage gain.
+        if (defensiveCoverage == "All-Out Blitz") {
+                int yards = _rng.Next(-3, 2);
+                int seconds = _rng.Next(5, 7);
+                broadcastMsg("The defense ran a blitz and read the offense.");
+                broadcastMsg($"The offense gains {yards} yards in {seconds} seconds.");
+                return new PlayResult(yards, seconds, false, $"Run stuffed by the blitz ({yards} yards). Tackled in-bounds, the time continues to run.");
+            } else
+                // 3. Successful run into the end zone.
+            { if (roll <= 92) {
+                broadcastMsg("HE SHEDS A TACKLE! Jones finds daylight!");
+                dramaticPause();
+                broadcastMsg("HE'S AT THE 10..."); 
+                dramaticPause();
+                broadcastMsg("THE 5... ");
+                dramaticPause();
+                broadcastMsg("TOUCHDOWN VIKINGS!");
 
-        // 3. Successful run into the end zone.
+                PlayResult tdResult = new PlayResult(30, 6, true, "Breakaway rush for a TOUCHDOWN!");
+                tdResult.TouchdownScored = true;
+                return tdResult;
+            } else {
+                // 4. Standard run with moderate yardage gain.
+            
+                int yards = _rng.Next(6, 12);
+                int seconds = _rng.Next(6, 8);
 
-        // 4. Standard run with moderate yardage gain.
+                broadcastMsg("Great vision! With the secondary backed off, Jones hits the gap!");
+                dramaticPause();
+                broadcastMsg($"He lowers his shoulder and churns forward for a solid {yards}-yard gain!");
+
+                return new PlayResult(yards, seconds, false, $"Solid {yards}-yard run. Tackled in-bounds; clock keeps rolling.");
+                }
+            }
+        }
+    }
 }
