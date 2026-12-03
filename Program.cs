@@ -10,6 +10,35 @@ namespace OOPFinal {
 
 
             // The user prompts 1, 2, or 3 for their choice.
+
+            DriveManager drive = new DriveManager();
+            bool earlyFieldGoal = false;
+
+            while (!drive.GameEnded) {
+                drive.displayScoreboard();
+
+                Msg("Choose your playcall:");
+                Msg("1. Inside/Outside Zone Run");
+                Msg("2. Play Action Pass");
+                Msg("3. Field Goal");
+                Console.Write("Enter selection (1-3): ");
+
+                string choice = Console.ReadLine() ?? string.Empty;
+                Play selectedPlay = null;
+                if (choice == "1") { // Handle Inside/Outside Zone Run
+                    selectedPlay = new RunPlay();
+                } else if (choice == "2") { // Handle Play Action Pass
+                    selectedPlay = new PassPlay();
+                } else if (choice == "3") { // Handle Field Goal
+                    selectedPlay = new FieldGoalPlay(drive.YardLine);
+                    earlyFieldGoal = true;
+                } else {
+                    Msg("Invalid selection. Enter 1, 2, or 3.\n");
+                    continue;
+                }
+
+                
+            }
         }
 
         public static void Msg(string message) {

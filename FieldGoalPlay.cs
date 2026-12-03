@@ -5,8 +5,8 @@ namespace OOPFinal {
 
         private int _yardLine;
         private static Random _rng = new Random();
-        public FieldGoalPlay() : base("Field Goal Unit") {
-            //_yardLine = currentYardLine;
+        public FieldGoalPlay(int CurrentYardLine) : base("Field Goal Unit") {
+            _yardLine = CurrentYardLine;
         }
 
         // ExecutePlay

@@ -36,5 +36,12 @@ namespace OOPFinal {
             }
             return false;
         }
+
+        public void displayScoreboard() {
+            Console.WriteLine("This is going to be the scoreboard listed in DriveManager");
+            /*
+            Have it print out the scoreboard. Maybe have it be a random opponent each time instead of just static "opponent".
+            */
+        }
     }
 }

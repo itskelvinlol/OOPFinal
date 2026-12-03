@@ -3,3 +3,13 @@ C:\Users\Kelvin\Desktop\school\OOPFinal\obj\Debug\net9.0\OOPFinal.AssemblyInfoIn
 C:\Users\Kelvin\Desktop\school\OOPFinal\obj\Debug\net9.0\OOPFinal.AssemblyInfo.cs
 C:\Users\Kelvin\Desktop\school\OOPFinal\obj\Debug\net9.0\OOPFinal.csproj.CoreCompileInputs.cache
 C:\Users\Kelvin\Desktop\school\OOPFinal\obj\Debug\net9.0\OOPFinal.sourcelink.json
+C:\Users\Kelvin\Desktop\school\OOPFinal\bin\Debug\net9.0\OOPFinal.exe
+C:\Users\Kelvin\Desktop\school\OOPFinal\bin\Debug\net9.0\OOPFinal.deps.json
+C:\Users\Kelvin\Desktop\school\OOPFinal\bin\Debug\net9.0\OOPFinal.runtimeconfig.json
+C:\Users\Kelvin\Desktop\school\OOPFinal\bin\Debug\net9.0\OOPFinal.dll
+C:\Users\Kelvin\Desktop\school\OOPFinal\bin\Debug\net9.0\OOPFinal.pdb
+C:\Users\Kelvin\Desktop\school\OOPFinal\obj\Debug\net9.0\OOPFinal.dll
+C:\Users\Kelvin\Desktop\school\OOPFinal\obj\Debug\net9.0\refint\OOPFinal.dll
+C:\Users\Kelvin\Desktop\school\OOPFinal\obj\Debug\net9.0\OOPFinal.pdb
+C:\Users\Kelvin\Desktop\school\OOPFinal\obj\Debug\net9.0\OOPFinal.genruntimeconfig.cache
+C:\Users\Kelvin\Desktop\school\OOPFinal\obj\Debug\net9.0\ref\OOPFinal.dll
