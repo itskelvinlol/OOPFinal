@@ -26,8 +26,55 @@ namespace OOPFinal {
         }
 
         public static List<Team> GetAllTeams() => new List<Team> {
-            new Team("Minnesota", "Vikings", "MIN", "Kirk Cousins", "Aaron Jones", "Justin Jefferson", "Jordan Addison", "TJ Hockenson", "Will Reichard")
+            //NFC North
+            new Team("Minnesota", "Vikings", "MIN", "Kirk Cousins", "Aaron Jones", "Justin Jefferson", "Jordan Addison", "TJ Hockenson", "Will Reichard"),
+            new Team("Chicago", "Bears", "CHI", "Caleb Williams", "", "", "", "", ""),
+            new Team("Detroit", "Lions", "DET", "Jared Goff", "", "", "", "", ""),
+            new Team("Green Bay", "Packers", "GB", "Jordan Love", "", "", "", "", "Trey Smack"),
             
+            //NFC South
+            new Team("Carolina", "Panthers", "CAR", "Bryce Young", "", "", "", "", ""),
+            new Team("Tampa Bay", "Buccaneers", "TB", "", "", "", "", "", ""),
+            new Team("New Orleans", "Saints", "NO", "", "", "", "", "", ""),
+            new Team("Atlanta", "Falcons", "ATL", "", "", "", "", "", ""),
+            
+            //NFC East
+            new Team("New York", "Giants", "NYG", "J.J. McCarthy", "", "", "", "", ""),
+            new Team("Washington", "Commanders", "WAS", "", "", "", "", "", ""),
+            new Team("Philadelphia", "Eagles", "PHI", "", "", "", "", "", ""),
+            new Team("Dallas", "Cowboys", "DAL", "Dak Prescott", "", "", "", "", ""),
+            
+            //NFC West
+            new Team("San Francisco", "49ers", "SF", "Brock Purdy", "", "", "", "", ""),
+            new Team("Seattle", "Seahawks", "SEA", "Sam Darnold", "", "", "", "", ""),
+            new Team("Los Angeles", "Rams", "LAR", "", "", "", "", "", ""),
+            new Team("Arizona", "Cardinals", "ARI", "", "", "", "", "", ""),
+            // new Team("Minnesota", Vikings", "MIN", QB1, RB1, WR1, WR2, TE, Kicker)
+
+            //AFC North
+            new Team("Pittsburgh", "Steelers", "PIT", "", "", "", "", "", ""),
+            new Team("Cleveland", "Browns", "CLE", "", "", "", "", "", ""),
+            new Team("Baltimore", "Ravens", "BAL", "", "", "", "", "", ""),
+            new Team("Cincinnati", "Bengals", "CIN", "", "", "", "", "", ""),
+            
+            //AFC South
+            new Team("Houston", "Texans", "HOU", "CJ Stroud", "", "", "", "", ""),
+            new Team("Indianapolis", "Colts", "IND", "", "", "", "", "", ""),
+            new Team("Jacksonville", "Jaguars", "JAX", "", "", "", "", "", ""),
+            new Team("Tennessee", "Titans", "TEN", "", "", "", "", "", ""),
+            
+            //AFC East
+            new Team("New England", "Patriots", "NE", "", "", "", "", "", ""),
+            new Team("Buffalo", "Bills", "BUF", "Jared Allen", "", "", "", "", ""),
+            new Team("Miami", "Dolphins", "MIA", "", "", "", "", "", ""),
+            new Team("New York", "Jets", "NYJ", "", "", "", "", "", ""),
+            
+            //AFC West
+            new Team("Denver", "Broncos", "DEN", "Bo Nix", "", "", "", "", ""),
+            new Team("Kansas City", "Chiefs", "KC", "Patrick Mahomes", "", "", "", "", ""),
+            new Team("Los Angeles", "Chargers", "LAC", "Matthew Stafford", "", "", "", "", ""),
+            new Team("Las Vegas", "Raiders", "LV", "Fernando Mendoza", "", "", "", "", "")
+            // new Team("Minnesota", Vikings", "MIN", QB1, RB1, WR1, WR2, TE, Kicker)
         };
     }
 }
