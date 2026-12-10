@@ -28,7 +28,7 @@ namespace OOPFinal {
                 Console.Write("Enter selection (1-3): ");
 
                 string choice = Console.ReadLine() ?? string.Empty;
-                Play selectedPlay = null;
+                Play? selectedPlay = null;
                 if (choice == "1") { // Handle Inside/Outside Zone Run
                     selectedPlay = new RunPlay();
                 } else if (choice == "2") { // Handle Play Action Pass
