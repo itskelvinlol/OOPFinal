@@ -56,6 +56,21 @@ namespace OOPFinal {
             return false;
         }
 
+        public void SpikeBall() {
+            TimeRemaining -= 7;
+            if (TimeRemaining <= 0) {
+                Console.WriteLine("\n>> The clock runs out before the offense could spike the ball! Game over.");
+                GameEnded = true;
+                return;
+            }
+
+            CurrentDown++;
+            if (CurrentDown > 4) {
+                Console.WriteLine("\n>> TURNOVER ON DOWNS! The opposing team takes over possession and kneels for the rest of the time.");
+                GameEnded = true;
+            }
+        }
+
         public void ApplyPlayResult(PlayResult result) {
             TimeRemaining -= result.SecondsUsed;
 
@@ -110,10 +125,11 @@ namespace OOPFinal {
         }
 
         public void displayScoreboard() {
-            Console.WriteLine("This is going to be the scoreboard listed in DriveManager");
-            /*
-            Have it print out the scoreboard. Maybe have it be a random opponent each time instead of just static "opponent".
-            */
+            string ordinal = CurrentDown switch { 1 => "1st", 2 => "2nd", 3 => "3rd", _ => "4th" };
+            Console.WriteLine("\n------------------------------------------------------------------");
+            Console.WriteLine($" VIKINGS: {VikingsScore}  |  OPPONENT: {OpponentScore}  |  TIME: 0:{TimeRemaining:D2}  |  TIMEOUTS: {_timeoutsLeft}");
+            Console.WriteLine($" BALL ON: Opponent {YardLine}-yd line  |  DOWN: {ordinal} & {YardsToGo}");
+            Console.WriteLine("------------------------------------------------------------------");
         }
     }
 }

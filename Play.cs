@@ -23,9 +23,9 @@ namespace OOPFinal {
         }
 
         protected void dramaticPause(int delay = 300) {
-            broadcastMsg2(".", delay);
-            broadcastMsg2(".", delay);
-            broadcastMsg2(".", delay);
+            Console.Write(".", delay);
+            Console.Write(".", delay);
+            Console.Write(".", delay);
         }
 
         public abstract PlayResult ExecutePlay(string defensiveCoverage);

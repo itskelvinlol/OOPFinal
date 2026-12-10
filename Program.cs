@@ -65,7 +65,7 @@ namespace OOPFinal {
                     }
                     else if (reaction == "2") {
                         Msg("QB spikes the ball! Clock stopped, but costs 7 seconds and burns a down.");
-                        drive.TimeRemaining -= 7;
+                        drive.SpikeBall();
                     }
                     else {
                         Msg("Offense scrambles to the line of scrimmage (-10 seconds).");
@@ -113,6 +113,7 @@ namespace OOPFinal {
             broadcastMsg("He follows a wall of blockers across the 15... cuts across the 25...", 1600);
             broadcastMsg("HE SHEDS ONE TACKLE AT THE 35! HE'S IN THE OPEN FIELD!", 1800);
             dramaticPause();
+            Console.WriteLine();
 
             // 8% chance the opponent returns it all the way to the house
             int returnRoll = _rng.Next(1, 101);
@@ -147,14 +148,14 @@ namespace OOPFinal {
         
         // broadcastMsg2 is similar to broadcastMsg but without the line break.
         public static void broadcastMsg2(string msg, int delay = 300) {
-            Msg($"[Broadcast] {msg}");
+            Console.Write($"[Broadcast] {msg}");
             Thread.Sleep(delay);
         }
 
         public static void dramaticPause(int delay = 300) {
-            broadcastMsg2(".", delay);
-            broadcastMsg2(".", delay);
-            broadcastMsg2(".", delay);
+            Console.Write(".", delay);
+            Console.Write(".", delay);
+            Console.Write(".", delay);
         }
     }
 }
