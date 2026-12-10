@@ -23,9 +23,10 @@ namespace OOPFinal {
         }
 
         protected void dramaticPause(int delay = 300) {
-            Console.Write(".", delay);
-            Console.Write(".", delay);
-            Console.Write(".", delay);
+            for (int i = 0; i < 3; i++) {
+                Console.Write(".");
+                Thread.Sleep(delay);
+            }
         }
 
         public abstract PlayResult ExecutePlay(string defensiveCoverage);

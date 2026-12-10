@@ -68,6 +68,8 @@ namespace OOPFinal {
             if (CurrentDown > 4) {
                 Console.WriteLine("\n>> TURNOVER ON DOWNS! The opposing team takes over possession and kneels for the rest of the time.");
                 GameEnded = true;
+            } else {
+                Console.WriteLine($"\n>> Minnesota spikes the ball with {TimeRemaining} seconds left.");
             }
         }
 

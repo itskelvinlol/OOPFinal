@@ -64,15 +64,13 @@ namespace OOPFinal {
                         }
                     }
                     else if (reaction == "2") {
-                        Msg("QB spikes the ball! Clock stopped, but costs 7 seconds and burns a down.");
                         drive.SpikeBall();
-                    }
-                    else {
+                    } else {
                         Msg("Offense scrambles to the line of scrimmage (-10 seconds).");
                         drive.TimeRemaining -= 10;
                     }
 
-                    if (drive.TimeRemaining <= 0) {
+                    if (!drive.GameEnded && drive.TimeRemaining <= 0) {
                         Msg("\n>> The clock runs out before the offense can snap the ball!");
                         drive.GameEnded = true;
                     }
@@ -123,7 +121,9 @@ namespace OOPFinal {
                 broadcastMsg("HE HURDLES THE KICKER! 20... 10... 5... TOUCHDOWN OPPONENT!", 1800);
                 broadcastMsg("A 97-YARD WALK-OFF KICKOFF RETURN AS TIME EXPIRES! ABSOLUTE DISASTER!", 1500);
                 broadcastMsg2("Un", 1700);
-                broadcastMsg2("believable!", 1000);
+                Console.Write("believable!");
+                Thread.Sleep(1000);
+                Console.WriteLine();
 
 
                 drive.OpponentScore += 6;
@@ -153,9 +153,10 @@ namespace OOPFinal {
         }
 
         public static void dramaticPause(int delay = 300) {
-            Console.Write(".", delay);
-            Console.Write(".", delay);
-            Console.Write(".", delay);
+            for (int i = 0; i < 3; i++) {
+                Console.Write(".");
+                Thread.Sleep(delay);
+            }
         }
     }
 }
