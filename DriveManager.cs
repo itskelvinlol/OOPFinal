@@ -10,9 +10,27 @@ namespace OOPFinal {
         public int VikingsScore { get; set; }
         public int OpponentScore { get; set; }
         public bool GameEnded { get; set; }
-        public int TimeRemaining { get { return _timeRemaining; } set { if (value >= 0) {_timeRemaining = 0;} else {_timeRemaining = value;} } }
-        public int YardLine { get { return _yardLine; } private set { if (value >= 0) {_yardLine = 0;} else {_yardLine = value;} } }
-
+        public int TimeRemaining { 
+            get { return _timeRemaining; } 
+            set { 
+                if (value < 0) {
+                    _timeRemaining = 0;
+                } else {
+                    _timeRemaining = value;
+                    } 
+                } 
+            }
+        public int YardLine { 
+            get { return _yardLine; }
+            private set { 
+                if (value < 0) {
+                    _yardLine = 0;
+                } else {
+                    _yardLine = value;
+                }
+            }
+        }
+        public bool ScoredTouchdown { get; set; }
         public DriveManager() {
             TimeRemaining = 24;
             YardLine = 26;
@@ -22,6 +40,7 @@ namespace OOPFinal {
             VikingsScore = 24;
             OpponentScore = 26;
             GameEnded = false;
+            ScoredTouchdown = false;
             }
 
         public bool UseTimeout() {
@@ -35,6 +54,59 @@ namespace OOPFinal {
                 return true;
             }
             return false;
+        }
+
+        public void ApplyPlayResult(PlayResult result) {
+            TimeRemaining -= result.SecondsUsed;
+
+            if (result.Turnover) {
+                Console.WriteLine("\n>> TURNOVER! The opposing team takes over possession.");
+                GameEnded = true;
+                return;
+            }
+
+            if (result.FieldGoalGood) {
+                VikingsScore += 3;
+                GameEnded = true;
+                return;
+            }
+            
+            if (result.TouchdownScored) {
+                ScoredTouchdown = true;
+                VikingsScore += 6;
+                GameEnded = true;
+                return;
+            }
+
+            YardLine -= result.YardsGained;
+            YardsToGo -= result.YardsGained;
+
+        // Check for goal line reach
+        if (YardLine <= 0) {
+            ScoredTouchdown = true;
+            VikingsScore += 6;
+            GameEnded = true;
+            return;
+        }
+
+        // Check for First Down
+        if (YardsToGo <= 0) {
+            Console.WriteLine("\n>> FIRST DOWN MINNESOTA!");
+            CurrentDown = 1;
+            YardsToGo = Math.Min(10, YardLine);
+        } else {
+            CurrentDown++;
+            if (CurrentDown > 4) {
+                Console.WriteLine("\n>> TURNOVER ON DOWNS! The defense holds.");
+                GameEnded = true;
+                return;
+            }
+        }
+
+            if (TimeRemaining <= 0) {
+                Console.WriteLine("\n>> TRIPLE ZEROES: The clock has expired!");
+                GameEnded = true;
+            }
         }
 
         public void displayScoreboard() {
