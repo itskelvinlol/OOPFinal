@@ -57,7 +57,7 @@ namespace OOPFinal {
                     broadcastMsg("He fires towards the sideline");
                     dramaticPause();
                     broadcastMsg("Swatted by the cornerback! Incomplete!");
-                    return new PlayResult(0, 4, false, "Incomplete pass. The clock stops");
+                    return new PlayResult(0, 4, true, "Incomplete pass. The clock stops");
 
                 } else if (roll <= 55) {
                     broadcastMsg("He tries to force it into triple coverage");

@@ -37,7 +37,7 @@ namespace OOPFinal {
                 return new PlayResult(yards, seconds, false, $"Run stuffed by the blitz ({yards} yards). Tackled in-bounds, the time continues to run.");
             } else
                 // 3. Successful run into the end zone.
-            { if (roll <= 92) {
+            { if (roll >= 92) {
                 broadcastMsg("HE SHEDS A TACKLE! Jones finds daylight!");
                 dramaticPause();
                 broadcastMsg("HE'S AT THE 10..."); 
