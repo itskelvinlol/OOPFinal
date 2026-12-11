@@ -17,12 +17,12 @@ namespace OOPFinal {
             City = city;
             Name = name;
             Abbreviation = abbreviation;
-            QB = qb;
-            RB = rb;
-            WR1 = wr1;
-            WR2 = wr2;
-            TE = te;
-            Kicker = kicker;
+            QB = string.IsNullOrWhiteSpace(qb) ? "the quarterback" : qb;
+            RB = string.IsNullOrWhiteSpace(rb) ? "the running back" : rb;
+            WR1 = string.IsNullOrWhiteSpace(wr1) ? "the wide receiver" : wr1;
+            WR2 = string.IsNullOrWhiteSpace(wr2) ? "the slot receiver" : wr2;
+            TE = string.IsNullOrWhiteSpace(te) ? "the tight end" : te;
+            Kicker = string.IsNullOrWhiteSpace(kicker) ? "the kicker" : kicker;
         }
 
         public static List<Team> GetAllTeams() => new List<Team> {

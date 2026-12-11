@@ -29,16 +29,26 @@ namespace OOPFinal {
         if (roll <= makePercentage) {
         // 1. Successful field goal.
             result.FieldGoalGood = true;
-            result.Description = $"IT IS GOOD!";
+            int makeType = _rng.Next(1, 13);
+            result.Description = makeType switch {
+                1 => "DOINK! It hits the left upright and bounces IN! IT IS GOOD!",
+                2 => "DOINK! It hits the right upright and bounces IN! IT IS GOOD!",
+                3 => "DOINK! It clangs off the crossbar at the bottom and bounces OVER! IT IS GOOD!",
+                _ => "Straight down the middle! IT IS GOOD!"};
 
         } else {
+
         // 2. Missed field goal.
             result.FieldGoalGood = false;
             result.Turnover = true;
-            result.Description = $"NO GOOD!"; //Have a built in randomizer so it can say whether the field goal was blocked by defense or missed via wide left/right or a doink.
- 
-            }
 
+            int missType = _rng.Next(1, 5); 
+            result.Description = missType switch {
+                1 => "NO GOOD! He hooks it wide left!",
+                2 => "NO GOOD! It pushes wide right!",
+                3 => "DOINK! It hits the upright and bounces out! NO GOOD!",
+                _ => "BLOCKED! The defense breaks through the line and swats it down! NO GOOD!"};
+            }
             broadcastMsg(result.Description);
             return result;
         }

@@ -160,7 +160,7 @@ namespace OOPFinal {
             Thread.Sleep(delay);
         }
 
-        public static void dramaticPause(int delay = 300) {
+        public static void dramaticPause(int delay = 700) {
             for (int i = 0; i < 3; i++) {
                 Console.Write(".");
                 Thread.Sleep(delay);

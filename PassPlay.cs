@@ -19,9 +19,10 @@ namespace OOPFinal {
         // 1. Defense runs blitz. Gets sacked.
             if (defensiveCoverage == "All-Out Blitz") {
                 if (roll <= 20) {
+                    int yardsLost = _rng.Next(8, 13);
                     broadcastMsg("BLITZ COMING FREE OFF THE EDGE!");
-                    broadcastMsg($"SACK! {Offense.QB} is down! Brought down for a loss of yards.");
-                    return new PlayResult(-8, 5, false, "Quarterback sacked with the blitz in-bounds."); //Currently 8 yards loss instead of randomized 8-12 yards. Todo later?
+                    broadcastMsg($"SACK! {Offense.QB} is down! Brought down for a loss of {yardsLost} yards.");
+                    return new PlayResult(-yardsLost, 5, false, "Quarterback sacked with the blitz in-bounds."); 
                 
                 } else if (roll <= 30) {
                     // 2. Blitz, QB throws under pressure. Gets picked off.
