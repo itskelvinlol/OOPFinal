@@ -6,6 +6,16 @@ namespace OOPFinal {
     internal class Program {
         private static Random _rng = new Random();
         public static void Main(string[] args) {
+            Msg("Select Mode:");
+            Msg("1. Run Test Kit");
+            Msg("2. Play Game");
+            Console.Write("Enter selection (1-2): ");
+            string mode = Console.ReadLine() ?? string.Empty;
+            if (mode == "1") {
+                TestKit.RunAllTests();
+                return;
+            } else {
+
             List<Team> allTeams = Team.GetAllTeams();
             Team homeTeam = SelectHomeTeam(allTeams);
 
@@ -60,10 +70,16 @@ namespace OOPFinal {
                     Msg("1. Call your FINAL TIMEOUT (Stops clock immediately)");
                     Msg("2. Hurry up to the line and spike the ball (Costs 7 seconds)");
                     Msg("3. Hustle to line up and run the next play without a spike (Costs 10 seconds)");
-                    Console.Write("Enter reaction (1-3): ");
-
-                    string reaction = Console.ReadLine() ?? string.Empty;
-
+                    
+                    string reaction;
+                    while (true) {
+                        Console.Write("Enter reaction (1-3): ");
+                        reaction = (Console.ReadLine() ?? string.Empty).Trim();
+                            if (reaction == "1" || reaction == "2" || reaction == "3") {
+                                break;
+                            }
+                        Msg("Invalid selection. Enter 1, 2, or 3.");
+                    }
 
                     if (reaction == "1") {
                         if (!drive.UseTimeout("Avoid 10-Second Clock Runoff")) {
@@ -105,6 +121,7 @@ namespace OOPFinal {
             Msg("\nPress any key to exit...");
             Console.ReadKey();
         }
+    }
 
     // Simulates the dramatic return if you leave seconds on the clock after a field goal
         private static void RunKickoffReturnDrama(DriveManager drive) {
