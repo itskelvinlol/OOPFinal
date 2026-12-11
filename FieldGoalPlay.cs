@@ -5,7 +5,7 @@ namespace OOPFinal {
 
         private int _yardLine;
         private static Random _rng = new Random();
-        public FieldGoalPlay(int CurrentYardLine) : base("Field Goal Unit") {
+        public FieldGoalPlay(int CurrentYardLine, Team offense) : base("Field Goal Unit", offense) {
             _yardLine = CurrentYardLine;
         }
 
@@ -15,7 +15,7 @@ namespace OOPFinal {
             PlayResult result = new PlayResult(0, 4, true, "");
 
             broadcastMsg("The field goal unit is on the field.");
-            broadcastMsg($"Here comes Will Reichard, lining up for a {kickDistance}-yard attempt.");
+            broadcastMsg($"Here comes {Offense.Kicker}, lining up for a {kickDistance}-yard attempt.");
             broadcastMsg("The defense loads the line trying to time up the leap");
             broadcastMsg("And the snap");
             dramaticPause();

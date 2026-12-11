@@ -3,23 +3,23 @@ using System;
 namespace OOPFinal {
     public class RunPlay : Play {
         private static Random _rng = new Random();
-        public RunPlay() : base("Inside/Outside Zone Run") {
+        public RunPlay(Team offense) : base("Inside/Outside Zone Run", offense) {
         }
 
         public override PlayResult ExecutePlay(string defensiveCoverage) {
 
     // ExecutePlay
         broadcastMsg("The offense lines up in a single-back formation.");
-        broadcastMsg("The quarterback takes the snap.");
+        broadcastMsg($"{Offense.QB} takes the snap.");
         dramaticPause();
-        broadcastMsg("Hand off to Jones, looking for the cutback lane...");
+        broadcastMsg($"{Offense.RB} takes the handoff, looking for the cutback lane...");
         dramaticPause();
         // RNG
         int roll = _rng.Next(1, 101);
 
         // 1. Rare disaster: fumble.
         if (roll <= 4) {
-                broadcastMsg("He runs through");
+                broadcastMsg($"{Offense.RB} runs through");
                 broadcastMsg("AND THE BALL IS LOOSE!");
                 dramaticPause();
                 broadcastMsg("THE DEFENSE RECOVERS THE BALL!");
@@ -33,18 +33,18 @@ namespace OOPFinal {
                 int yards = _rng.Next(-3, 2);
                 int seconds = _rng.Next(5, 7);
                 broadcastMsg("The defense ran a blitz and read the offense.");
-                broadcastMsg($"The offense gains {yards} yards in {seconds} seconds.");
+                broadcastMsg($"{Offense.RB} gains {yards} yards in {seconds} seconds.");
                 return new PlayResult(yards, seconds, false, $"Run stuffed by the blitz ({yards} yards). Tackled in-bounds, the time continues to run.");
             } else
                 // 3. Successful run into the end zone.
             { if (roll >= 92) {
-                broadcastMsg("HE SHEDS A TACKLE! Jones finds daylight!");
+                broadcastMsg($"HE SHEDS A TACKLE! {Offense.RB} finds daylight!");
                 dramaticPause();
                 broadcastMsg("HE'S AT THE 10..."); 
                 dramaticPause();
                 broadcastMsg("THE 5... ");
                 dramaticPause();
-                broadcastMsg("TOUCHDOWN VIKINGS!");
+                broadcastMsg($"TOUCHDOWN {Offense.Name.ToUpper()}!");
 
                 PlayResult tdResult = new PlayResult(30, 6, true, "Breakaway rush for a TOUCHDOWN!");
                 tdResult.TouchdownScored = true;
@@ -55,9 +55,9 @@ namespace OOPFinal {
                 int yards = _rng.Next(6, 12);
                 int seconds = _rng.Next(6, 8);
 
-                broadcastMsg("Great vision! With the secondary backed off, Jones hits the gap!");
+                broadcastMsg($"Great vision! With the secondary backed off, {Offense.RB} hits the gap!");
                 dramaticPause();
-                broadcastMsg($"He lowers his shoulder and churns forward for a solid {yards}-yard gain!");
+                broadcastMsg($"{Offense.RB} lowers his shoulder and churns forward for a solid {yards}-yard gain!");
 
                 return new PlayResult(yards, seconds, false, $"Solid {yards}-yard run. Tackled in-bounds; clock keeps rolling.");
                 }

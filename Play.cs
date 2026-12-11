@@ -5,9 +5,11 @@ namespace OOPFinal {
     public abstract class Play {
 
         public string PlayName { get; protected set; }
+        protected Team Offense { get; }
 
-        public Play(string playName) {
+        public Play(string playName, Team offense) {
             PlayName = playName;
+            Offense = offense;
         }
 
         // broadcastMsg prints the message with a line break before it.

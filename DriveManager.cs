@@ -7,8 +7,10 @@ namespace OOPFinal {
         private int _timeoutsLeft;
         public int CurrentDown { get; private set; }
         public int YardsToGo { get; private set; }
-        public int VikingsScore { get; set; }
-        public int OpponentScore { get; set; }
+        public Team HomeTeam { get; }
+        public Team AwayTeam { get; }
+        public int HomeScore { get; set; }
+        public int AwayScore { get; set; }
         public bool GameEnded { get; set; }
         public int TimeRemaining { 
             get { return _timeRemaining; } 
@@ -31,14 +33,16 @@ namespace OOPFinal {
             }
         }
         public bool ScoredTouchdown { get; set; }
-        public DriveManager() {
+        public DriveManager(Team homeTeam, Team awayTeam) {
+            HomeTeam = homeTeam;
+            AwayTeam = awayTeam;
             TimeRemaining = 24;
             YardLine = 26;
             _timeoutsLeft = 1;
             CurrentDown = 2;
             YardsToGo = 4;
-            VikingsScore = 24;
-            OpponentScore = 26;
+            HomeScore = 24;
+            AwayScore = 26;
             GameEnded = false;
             ScoredTouchdown = false;
             }
@@ -50,7 +54,7 @@ namespace OOPFinal {
         public bool UseTimeout(string reason) {
             if (_timeoutsLeft > 0) {
                 _timeoutsLeft--;
-                Console.WriteLine($"Timeout called by Minnesota: {reason}! Clock stopped at {TimeRemaining}. Timeouts left: {_timeoutsLeft}.");
+                Console.WriteLine($"Timeout called by {HomeTeam.City}: {reason}! Clock stopped at {TimeRemaining}. Timeouts left: {_timeoutsLeft}.");
                 return true;
             }
             return false;
@@ -66,10 +70,10 @@ namespace OOPFinal {
 
             CurrentDown++;
             if (CurrentDown > 4) {
-                Console.WriteLine("\n>> TURNOVER ON DOWNS! The opposing team takes over possession and kneels for the rest of the time.");
+                Console.WriteLine($"\n>> TURNOVER ON DOWNS! The {AwayTeam.Name} takes over possession and kneels for the rest of the time.");
                 GameEnded = true;
             } else {
-                Console.WriteLine($"\n>> Minnesota spikes the ball with {TimeRemaining} seconds left.");
+                Console.WriteLine($"\n>> {HomeTeam.City} spikes the ball with {TimeRemaining} seconds left.");
             }
         }
 
@@ -77,20 +81,20 @@ namespace OOPFinal {
             TimeRemaining -= result.SecondsUsed;
 
             if (result.Turnover) {
-                Console.WriteLine("\n>> TURNOVER! The opposing team takes over possession.");
+                Console.WriteLine($"\n>> TURNOVER! The {AwayTeam.Name} takes over possession.");
                 GameEnded = true;
                 return;
             }
 
             if (result.FieldGoalGood) {
-                VikingsScore += 3;
+                HomeScore += 3;
                 GameEnded = true;
                 return;
             }
             
             if (result.TouchdownScored) {
                 ScoredTouchdown = true;
-                VikingsScore += 6;
+                HomeScore += 6;
                 GameEnded = true;
                 return;
             }
@@ -101,20 +105,20 @@ namespace OOPFinal {
         // Check for goal line reach
         if (YardLine <= 0) {
             ScoredTouchdown = true;
-            VikingsScore += 6;
+            HomeScore += 6;
             GameEnded = true;
             return;
         }
 
         // Check for First Down
         if (YardsToGo <= 0) {
-            Console.WriteLine("\n>> FIRST DOWN MINNESOTA!");
+            Console.WriteLine($"\n>> FIRST DOWN {HomeTeam.Name.ToUpper()}!");
             CurrentDown = 1;
             YardsToGo = Math.Min(10, YardLine);
         } else {
             CurrentDown++;
             if (CurrentDown > 4) {
-                Console.WriteLine("\n>> TURNOVER ON DOWNS! The defense holds.");
+                Console.WriteLine($"\n>> TURNOVER ON DOWNS! The {AwayTeam.Name} defense holds.");
                 GameEnded = true;
                 return;
             }
@@ -129,7 +133,7 @@ namespace OOPFinal {
         public void displayScoreboard() {
             string ordinal = CurrentDown switch { 1 => "1st", 2 => "2nd", 3 => "3rd", _ => "4th" };
             Console.WriteLine("\n------------------------------------------------------------------");
-            Console.WriteLine($" VIKINGS: {VikingsScore}  |  OPPONENT: {OpponentScore}  |  TIME: 0:{TimeRemaining:D2}  |  TIMEOUTS: {_timeoutsLeft}");
+            Console.WriteLine($" {HomeTeam.Name.ToUpper()}: {HomeScore}  |  {AwayTeam.Name.ToUpper()}: {AwayScore}  |  TIME: 0:{TimeRemaining:D2}  |  TIMEOUTS: {_timeoutsLeft}");
             Console.WriteLine($" BALL ON: Opponent {YardLine}-yd line  |  DOWN: {ordinal} & {YardsToGo}");
             Console.WriteLine("------------------------------------------------------------------");
         }
