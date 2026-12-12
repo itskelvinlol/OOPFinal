@@ -174,10 +174,10 @@ namespace OOPFinal {
 
             StartTest("Kickoff Drama: Special teams tackle preserves home win");
             var kickoffDriveWin = new DriveManager(home, away) { HomeScore = 27, TimeRemaining = 10 };
-            SetRng(typeof(Program), 50);
+            SetRng(typeof(Program), 50, 10);
             InvokeKickoffDrama(kickoffDriveWin);
             Verify("Kickoff Drama: Special teams tackle preserves home win",
-                kickoffDriveWin.AwayScore == 26 && kickoffDriveWin.TimeRemaining == 0);
+                kickoffDriveWin.AwayScore == 26 && kickoffDriveWin.GameEnded);
 
             // --- 7. DRIVE MANAGER RULES ---
             Section("7. DRIVE MANAGER RULES");
@@ -207,6 +207,28 @@ namespace OOPFinal {
             Verify("DriveManager: Spiking on 4th down causes turnover on downs",
                 drive2.GameEnded && drive2.TimeRemaining == 3);
 
+            // --- 8. REAL-TIME CLOCK & CUSTOM YARDAGE ---
+            Section("8. REAL-TIME CLOCK & CUSTOM YARDAGE");
+
+            StartTest("DriveManager: TimeoutsLeft tracks remaining timeouts");
+            var customClockDrive = new DriveManager(home, away);
+            bool initialTimeoutOk = customClockDrive.TimeoutsLeft == 1;
+            customClockDrive.UseTimeout("Test Timeout");
+            bool usedTimeoutOk = customClockDrive.TimeoutsLeft == 0;
+            Verify("DriveManager: TimeoutsLeft tracks remaining timeouts",
+                initialTimeoutOk && usedTimeoutOk);
+
+            StartTest("DriveManager: SpikeBall(2) deducts custom seconds & advances down");
+            customClockDrive.SpikeBall(2);
+            Verify("DriveManager: SpikeBall(2) deducts custom seconds & advances down",
+                customClockDrive.TimeRemaining == 22 && customClockDrive.CurrentDown == 3);
+
+            StartTest("PassPlay: Uses actual remaining yardLine (12 yds) on touchdowns");
+            SetRng(typeof(PassPlay), 50);
+            var shortFieldPass = new PassPlay(home, 12).ExecutePlay("All-Out Blitz");
+            Verify("PassPlay: Uses actual remaining yardLine (12 yds) on touchdowns",
+                shortFieldPass.TouchdownScored && shortFieldPass.YardsGained == 12);
+
             Console.WriteLine("\n==================================================================");
             Console.WriteLine($" TEST SUMMARY: {_passed} Passed | {_failed} Failed");
             Console.WriteLine("==================================================================");
@@ -223,7 +245,7 @@ namespace OOPFinal {
         private static void StartTest(string testName) {
             _testNumber++;
             Console.ForegroundColor = ConsoleColor.Yellow;
-            Console.WriteLine($"\n--- [TEST #{_testNumber}/25] {testName} ---");
+            Console.WriteLine($"\n--- [TEST #{_testNumber}/28] {testName} ---");
             Console.ResetColor();
         }
 

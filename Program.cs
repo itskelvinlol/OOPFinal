@@ -162,10 +162,10 @@ namespace OOPFinal {
         private static void RunKickoffReturnDrama(DriveManager drive) {
             Msg("\n==================================================================");
             Msg($"[KICKOFF DRAMA] {drive.HomeTeam.Name} lead {drive.HomeScore}-{drive.AwayScore}, but there are {drive.TimeRemaining} seconds left on the clock!");
-            Msg($"{drive.HomeTeam.City} must kick off to the {drive.AwayTeam.City} with the game on the line!");
+            Msg($"The {drive.HomeTeam.Name} must kick off to the {drive.AwayTeam.Name} with the game on the line!");
             Msg("==================================================================");
             Thread.Sleep(2000);
-            broadcastMsg($"\n{drive.HomeTeam.Kicker} tees up the ball at the 35-yard line...", 1500);
+            broadcastMsg($"{drive.HomeTeam.Kicker} tees up the ball at the 35-yard line...", 1500);
             broadcastMsg($"Whistle blows... {drive.HomeTeam.Kicker} approaches and boots a high kickoff...", 1600);
             broadcastMsg("Fielded by the return man at his own 3-yard line!", 1500);
             broadcastMsg("He follows a wall of blockers across the 15... cuts across the 25...", 1600);
@@ -185,17 +185,121 @@ namespace OOPFinal {
                 Thread.Sleep(1000);
                 Console.WriteLine();
 
-
                 drive.AwayScore += 6;
                 drive.TimeRemaining = 0;
+                drive.GameEnded = true;
             } else {
-                broadcastMsg($"Here comes the {drive.HomeTeam.Name} coverage unit! {drive.HomeTeam.Kicker} slows him down...", 1400);
-                broadcastMsg("AND HE IS LEVELLED AT THE 48-YARD LINE BY SPECIAL TEAMS!", 1400);
-                broadcastMsg($"TRIPLE ZEROES HIT THE CLOCK! THE {drive.HomeTeam.Name.ToUpper()} PREVAIL!", 1400);
-                drive.TimeRemaining = 0;
+                broadcastMsg($"The {drive.HomeTeam.Name} gunners take a great pursuit angle from behind...", 1400);
+                broadcastMsg("AND THEY TRACK HIM DOWN AND LEVEL HIM AT THE 48-YARD LINE!", 1400);
+
+                int returnSeconds = Math.Min(drive.TimeRemaining, 5);
+                drive.TimeRemaining -= returnSeconds;
+
+                if (drive.TimeRemaining <= 0) {
+                    broadcastMsg($"TRIPLE ZEROES HIT THE CLOCK! THE {drive.HomeTeam.Name.ToUpper()} PREVAIL!", 1400);
+                    drive.TimeRemaining = 0;
+                    drive.GameEnded = true;
+                } else {
+                    broadcastMsg($"Clock stops on the change of possession with 0:{drive.TimeRemaining:D2} left!", 1400);
+                    WatchDefensiveStand(drive, 52); // Tackled at their own 48-yard line (52 yds to end zone)
+                    drive.GameEnded = false;
+                }
             }
         }
 
+        private static void WatchDefensiveStand(DriveManager drive, int yardsToEndZone = 52) {
+            drive.GameEnded = false;
+            int down = 1;
+
+            Msg($"\n--- SIDELINE VIEW: {drive.HomeTeam.Name.ToUpper()} DEFENSE TAKES THE FIELD ---", ConsoleColor.Cyan);
+            Thread.Sleep(1500);
+
+            while (drive.TimeRemaining > 0 && !drive.GameEnded) {
+                string downLabel = down == 1 ? "1st" : down == 2 ? "2nd" : down == 3 ? "3rd" : "4th";
+                string fieldPos = yardsToEndZone > 50
+                    ? $"Own {100 - yardsToEndZone}"
+                    : $"{drive.HomeTeam.Abbreviation} {yardsToEndZone}";
+                int clockBeforePlay = drive.TimeRemaining;
+
+                // Opponent attempts a last-second game-winning FG if inside the 35-yd line with 5s or less
+                if (yardsToEndZone <= 35 && drive.TimeRemaining <= 5) {
+                    int kickDist = yardsToEndZone + 17;
+                    Console.Write($"\n[0:{clockBeforePlay:D2}] {downLabel} Down ({fieldPos}) — {kickDist}-yd game-winning FG attempt... ");
+                    Thread.Sleep(2200);
+                    dramaticPause();
+
+                    drive.TimeRemaining = 0;
+
+                    if (_rng.Next(1, 101) <= 55) {
+                        Msg("IT'S GOOD! Heartbreak on the sideline!", ConsoleColor.Red);
+                        drive.AwayScore += 3;
+                    } else {
+                        Msg($"NO GOOD! WIDE RIGHT! {drive.HomeTeam.Name.ToUpper()} SURVIVE!", ConsoleColor.Green);
+                    }
+                    drive.GameEnded = true;
+                    return;
+                }
+
+                // 4th down desperation throws carry higher interception & incompletion odds
+                int intChance = (down == 4) ? 30 : 15;
+                int sackChance = (down == 4) ? 50 : 40;
+                int incChance = (down == 4) ? 88 : 75;
+
+                int roll = _rng.Next(1, 101);
+                int playSeconds = Math.Min(drive.TimeRemaining, 5);
+                drive.TimeRemaining -= playSeconds;
+
+                if (roll <= intChance) {
+                    Console.Write($"\n[0:{clockBeforePlay:D2}] {downLabel} Down ({fieldPos}) — {drive.AwayTeam.QB} heaves it downfield... ");
+                    Thread.Sleep(2000);
+                    dramaticPause();
+                    Msg($"INTERCEPTED BY THE {drive.HomeTeam.Name.ToUpper()}! GAME OVER!", ConsoleColor.Green);
+                    drive.GameEnded = true;
+                } else if (roll <= sackChance) {
+                    Console.Write($"\n[0:{clockBeforePlay:D2}] {downLabel} Down ({fieldPos}) — {drive.AwayTeam.QB} drops back to pass... ");
+                    Thread.Sleep(1800);
+
+                    int extraRunoff = Math.Min(drive.TimeRemaining, 3);
+                    drive.TimeRemaining -= extraRunoff;
+                    yardsToEndZone = Math.Min(99, yardsToEndZone + 7);
+                    down++;
+                    Msg($"SACKED! (-7 yds, clock runs to 0:{drive.TimeRemaining:D2})", ConsoleColor.Green);
+                } else if (roll <= incChance) {
+                    Console.Write($"\n[0:{clockBeforePlay:D2}] {downLabel} Down ({fieldPos}) — {drive.AwayTeam.QB} fires toward the sideline... ");
+                    Thread.Sleep(1800);
+
+                    down++;
+                    Msg($"INCOMPLETE! (Clock stops at 0:{drive.TimeRemaining:D2})", ConsoleColor.Yellow);
+                } else {
+                    Console.Write($"\n[0:{clockBeforePlay:D2}] {downLabel} Down ({fieldPos}) — {drive.AwayTeam.QB} hits a receiver in stride... ");
+                    Thread.Sleep(1800);
+
+                    int gain = _rng.Next(18, 36);
+                    yardsToEndZone -= gain;
+
+                    if (yardsToEndZone <= 0) {
+                        dramaticPause();
+                        Msg($"BREAKS FREE FOR A WALK-OFF TOUCHDOWN! {drive.AwayTeam.Name.ToUpper()} WIN!", ConsoleColor.Red);
+                        drive.AwayScore += 6;
+                        drive.GameEnded = true;
+                        return;
+                    }
+
+                    down = 1; // 18+ yard gain moves the chains
+                    Msg($"CAUGHT for +{gain} yds! (1st Down at {drive.HomeTeam.Abbreviation} {yardsToEndZone})", ConsoleColor.Red);
+                }
+
+                Thread.Sleep(1200);
+
+                if (!drive.GameEnded && down > 4) {
+                    Msg($"\nTURNOVER ON DOWNS! THE {drive.HomeTeam.Name.ToUpper()} DEFENSE HOLDS!", ConsoleColor.Green);
+                    drive.GameEnded = true;
+                } else if (!drive.GameEnded && drive.TimeRemaining <= 0) {
+                    Msg($"\nTRIPLE ZEROES! THE {drive.HomeTeam.Name.ToUpper()} PREVAIL!", ConsoleColor.Green);
+                    drive.GameEnded = true;
+                }
+            }
+        }
 
         public static void Msg(string message) {
             Console.WriteLine(message);
