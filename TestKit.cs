@@ -218,6 +218,12 @@ namespace OOPFinal {
             Verify("DriveManager: TimeoutsLeft tracks remaining timeouts",
                 initialTimeoutOk && usedTimeoutOk);
 
+            StartTest("RunPlay: Uses actual remaining yardLine (12 yds) on touchdowns");
+            SetRng(typeof(RunPlay), 95);
+            var shortFieldRun = new RunPlay(home, 12).ExecutePlay("Prevent Pass Coverage");
+            Verify("RunPlay: Uses actual remaining yardLine (12 yds) on touchdowns",
+                shortFieldRun.TouchdownScored && shortFieldRun.YardsGained == 12);
+
             StartTest("DriveManager: SpikeBall(2) deducts custom seconds & advances down");
             customClockDrive.SpikeBall(2);
             Verify("DriveManager: SpikeBall(2) deducts custom seconds & advances down",
@@ -245,7 +251,7 @@ namespace OOPFinal {
         private static void StartTest(string testName) {
             _testNumber++;
             Console.ForegroundColor = ConsoleColor.Yellow;
-            Console.WriteLine($"\n--- [TEST #{_testNumber}/28] {testName} ---");
+            Console.WriteLine($"\n--- [TEST #{_testNumber}/29] {testName} ---");
             Console.ResetColor();
         }
 
