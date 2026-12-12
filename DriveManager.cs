@@ -5,6 +5,7 @@ namespace OOPFinal {
         private int _timeRemaining;
         private int _yardLine;
         private int _timeoutsLeft;
+        public int TimeoutsLeft => _timeoutsLeft;
         public int CurrentDown { get; private set; }
         public int YardsToGo { get; private set; }
         public Team HomeTeam { get; }
@@ -60,8 +61,8 @@ namespace OOPFinal {
             return false;
         }
 
-        public void SpikeBall() {
-            TimeRemaining -= 7;
+        public void SpikeBall(int secondsCost = 7) {
+            TimeRemaining -= secondsCost;
             if (TimeRemaining <= 0) {
                 Console.WriteLine("\n>> The clock runs out before the offense could spike the ball! Game over.");
                 GameEnded = true;
