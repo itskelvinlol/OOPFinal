@@ -2,9 +2,11 @@ using System;
 
 namespace OOPFinal {
     public class PassPlay : Play {
-        public PassPlay(Team offense) : base("Boundary / End Zone Pass", offense) {
+        public PassPlay(Team offense, int yardLine = 26) : base("Boundary / End Zone Pass", offense) {
+            _yardLine = yardLine;
         }
         private static Random _rng = new Random();
+        private int _yardLine;
         // ExecutePlay 
         public override PlayResult ExecutePlay(string defensiveCoverage) {
 
@@ -38,7 +40,7 @@ namespace OOPFinal {
                     broadcastMsg($"And {Offense.QB} throws");
                     dramaticPause();
                     broadcastMsg($"{Offense.WR1.ToUpper()} CATCHES THE PASS IN THE END ZONE! TOUCHDOWN!");
-                    PlayResult tdResult = new PlayResult(30, 5, true, "Touchdown by the offense.");
+                    PlayResult tdResult = new PlayResult(_yardLine, 5, true, "Touchdown by the offense.");
                     tdResult.TouchdownScored = true;
                     return tdResult;
 

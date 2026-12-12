@@ -135,7 +135,7 @@ namespace OOPFinal {
             string ordinal = CurrentDown switch { 1 => "1st", 2 => "2nd", 3 => "3rd", _ => "4th" };
             Console.WriteLine("\n------------------------------------------------------------------");
             Console.WriteLine($" {HomeTeam.Name.ToUpper()}: {HomeScore}  |  {AwayTeam.Name.ToUpper()}: {AwayScore}  |  TIME: 0:{TimeRemaining:D2}  |  TIMEOUTS: {_timeoutsLeft}");
-            Console.WriteLine($" BALL ON: Opponent {YardLine}-yd line  |  DOWN: {ordinal} & {YardsToGo}");
+            Console.WriteLine($" BALL ON: {AwayTeam.Abbreviation} {YardLine}-yd line  |  DOWN: {ordinal} & {YardsToGo}");
             Console.WriteLine("------------------------------------------------------------------");
         }
     }

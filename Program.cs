@@ -7,139 +7,151 @@ namespace OOPFinal {
     internal class Program {
         private static Random _rng = new Random();
         public static void Main(string[] args) {
-            Msg("Select Mode:");
-            Msg("1. Run Test Kit");
-            Msg("2. Play Game");
-            Console.Write("Enter selection (1-2): ");
-            string mode = Console.ReadLine() ?? string.Empty;
-
             List<Team> allTeams = Team.GetAllTeams();
-            Team homeTeam = SelectHomeTeam(allTeams);
 
-            List<Team> awayCandidates = allTeams.FindAll(t => t.Abbreviation != homeTeam.Abbreviation);
-            Team awayTeam = awayCandidates[_rng.Next(awayCandidates.Count)];
+            while (true) {
+                Team homeTeam = SelectHomeTeam(allTeams);
 
-
-            Msg($"MATCHUP: {awayTeam.Name} @ {homeTeam.Name}");
-            Msg($"24 seconds left, {awayTeam.Name} lead 26-24, the ball is on the 26-yard line. 1 timeout remaining.");
-            Msg("What's your call, coach?");
+                List<Team> awayCandidates = allTeams.FindAll(t => t.Abbreviation != homeTeam.Abbreviation);
+                Team awayTeam = awayCandidates[_rng.Next(awayCandidates.Count)];
 
 
-            // The user prompts 1, 2, or 3 for their choice.
+                Msg($"MATCHUP: {awayTeam.Name} @ {homeTeam.Name}");
+                Msg($"24 seconds left, {awayTeam.Name} lead 26-24, the ball is on the 26-yard line. 1 timeout remaining.");
+                Msg("What's your call, coach?");
 
-            DriveManager drive = new DriveManager(homeTeam, awayTeam);
-            bool earlyFieldGoal = false;
 
-            while (!drive.GameEnded) {
-                drive.displayScoreboard();
+                // The user prompts 1, 2, or 3 for their choice.
 
-                string defensiveCoverage = (_rng.Next(1, 101) <= 50) ? "All-Out Blitz" : "Prevent Pass Coverage";
-                Msg($"[PRE-SNAP READ] Defense shows: *** {defensiveCoverage.ToUpper()} ***");
+                DriveManager drive = new DriveManager(homeTeam, awayTeam);
+                bool earlyFieldGoal = false;
 
-                Msg("Choose your playcall:");
-                Msg("1. Inside/Outside Zone Run");
-                Msg("2. Play Action Pass");
-                Msg("3. Field Goal");
-                Console.Write("Enter selection (1-3): ");
+                while (!drive.GameEnded) {
+                    drive.displayScoreboard();
 
-                string choice = Console.ReadLine() ?? string.Empty;
-                Play? selectedPlay = null;
+                    string defensiveCoverage = (_rng.Next(1, 101) <= 50) ? "All-Out Blitz" : "Prevent Pass Coverage";
+                    Msg($"[PRE-SNAP READ] Defense shows: *** {defensiveCoverage.ToUpper()} ***");
 
-                if (choice.Equals("testkit", StringComparison.OrdinalIgnoreCase)) {
-                    TestKit.RunAllTests();
-                    Msg("\nPress any key to exit.");
-                    Console.ReadKey();
-                    return;
-                }
-                if (choice == "1") { // Handle Inside/Outside Zone Run
-                    selectedPlay = new RunPlay(homeTeam);
-                } else if (choice == "2") { // Handle Play Action Pass
-                    selectedPlay = new PassPlay(homeTeam);
-                } else if (choice == "3") { // Handle Field Goal
-                    selectedPlay = new FieldGoalPlay(drive.YardLine, homeTeam);
-                    earlyFieldGoal = true;
-                } else {
-                    Msg("Invalid selection. Enter 1, 2, or 3.\n");
-                    continue;
-                }
+                    Msg("Choose your playcall:");
+                    Msg("1. Inside/Outside Zone Run");
+                    Msg("2. Play Action Pass");
+                    Msg("3. Field Goal");
+                    Console.Write("Enter selection (1-3): ");
 
-                // Execute the selected play
-                PlayResult result = selectedPlay.ExecutePlay(defensiveCoverage);
-                drive.ApplyPlayResult(result);
+                    string choice = Console.ReadLine() ?? string.Empty;
+                    Play? selectedPlay = null;
 
-                // In-bounds Clock Management
-                if (!result.ClockStopped && !drive.GameEnded && drive.TimeRemaining > 0) {
-                    Msg($"\n[ALERT] Clock is RUNNING! The {awayTeam.Name} are slow to unpile!\n");
-
-                    if (drive.TimeoutsLeft > 0) {
-                        Msg("1. [TIMEOUT] Call your FINAL TIMEOUT (Stops clock immediately)", ConsoleColor.Green);
+                    if (choice.Equals("testkit", StringComparison.OrdinalIgnoreCase)) {
+                        TestKit.RunAllTests();
+                        Msg("\nPress any key to exit.");
+                        Console.ReadKey();
+                        return;
+                    }
+                    if (choice == "1") { // Handle Inside/Outside Zone Run
+                        selectedPlay = new RunPlay(homeTeam, drive.YardLine);
+                    } else if (choice == "2") { // Handle Play Action Pass
+                        selectedPlay = new PassPlay(homeTeam, drive.YardLine);
+                    } else if (choice == "3") { // Handle Field Goal
+                        selectedPlay = new FieldGoalPlay(drive.YardLine, homeTeam);
+                        earlyFieldGoal = true;
                     } else {
-                        Msg("1. [NO TIMEOUTS REMAINING]", ConsoleColor.Red);
+                        Msg("Invalid selection. Enter 1, 2, or 3.\n");
+                        continue;
                     }
 
-                    if (drive.CurrentDown == 4) {
-                        Msg("2. [SPIKE] IT'S FOURTH DOWN, THIS WILL RESULT IN TURNOVER ON DOWNS.", ConsoleColor.Red);
-                    } else {
-                        Msg("2. [SPIKE] Hurry up to the line and spike the ball (Costs 2s snap + reaction time)", ConsoleColor.Yellow);
-                    }
+                    // Execute the selected play
+                    PlayResult result = selectedPlay.ExecutePlay(defensiveCoverage);
+                    drive.ApplyPlayResult(result);
 
+                    // In-bounds Clock Management
+                    if (!result.ClockStopped && !drive.GameEnded && drive.TimeRemaining > 0) {
+                        Msg($"\n[ALERT] Clock is RUNNING! The {awayTeam.Name} are slow to unpile!\n");
 
-                    Msg("3. [NO HUDDLE] Hustle to line up and run the next play (Costs reaction time only)\n", ConsoleColor.Red);
-
-                    string reaction = WaitForClockReaction(drive);
-
-                    if (reaction == "EXPIRED") {
-                        Msg($"\n>> The clock runs out before {homeTeam.City} can get another play off!", ConsoleColor.Red);
-                        drive.GameEnded = true;
-                    } else if (reaction == "1") {
-                        if (!drive.UseTimeout("Avoid Clock Runoff")) {
-                            if (drive.CurrentDown == 4) {
-                                Msg($"No timeouts left! On 4th down, {homeTeam.QB} waves off the spike and calls an emergency pass at the line!", ConsoleColor.Yellow);
-                                drive.TimeRemaining -= 2; // Brief scramble to get set before the snap
-
-                                if (drive.TimeRemaining > 0) {
-                                    string emergencyCoverage = (_rng.Next(1, 101) <= 50) ? "All-Out Blitz" : "Prevent Pass Coverage";
-                                    Play emergencyPass = new PassPlay(homeTeam);
-                                    PlayResult emergencyResult = emergencyPass.ExecutePlay(emergencyCoverage);
-                                    drive.ApplyPlayResult(emergencyResult);
-                                }
-                            } else if (drive.TimeRemaining <= 5) {
-                                Msg($"No timeouts left! Confusion erupts at the line—{homeTeam.QB} frantically signals for a timeout, realizes too late, and the clock hits 0:00 before he can spike it!", ConsoleColor.Red);
-                                drive.TimeRemaining = 0;
-                                drive.GameEnded = true;
-                            } else {
-                                Msg($"No timeouts left! {homeTeam.QB} is screaming at you from the field after spiking the ball!", ConsoleColor.Red);
-                                drive.SpikeBall(5);
-                            }
+                        if (drive.TimeoutsLeft > 0) {
+                            Msg("1. [TIMEOUT] Call your FINAL TIMEOUT (Stops clock immediately)", ConsoleColor.Green);
+                        } else {
+                            Msg("1. [NO TIMEOUTS REMAINING]", ConsoleColor.Red);
                         }
-                    } else if (reaction == "2") {
-                        drive.SpikeBall(2);
-                    } else {
-                        Msg($"{homeTeam.City} hurries to the line of scrimmage!", ConsoleColor.Red);
-                    }
 
-                    if (!drive.GameEnded && drive.TimeRemaining <= 0) {
-                        Msg($"\n>> The clock runs out before {homeTeam.City} can snap the ball!", ConsoleColor.Red);
-                        drive.GameEnded = true;
+                        if (drive.CurrentDown == 4) {
+                            Msg("2. [SPIKE] IT'S FOURTH DOWN, THIS WILL RESULT IN TURNOVER ON DOWNS.", ConsoleColor.Red);
+                        } else {
+                            Msg("2. [SPIKE] Hurry up to the line and spike the ball (Costs 2s snap + reaction time)", ConsoleColor.Yellow);
+                        }
+
+
+                        Msg("3. [NO HUDDLE] Hustle to line up and run the next play (Costs reaction time only)\n", ConsoleColor.Red);
+
+                        string reaction = WaitForClockReaction(drive);
+
+                        if (reaction == "EXPIRED") {
+                            Msg($"\n>> The clock runs out before {homeTeam.City} can get another play off!", ConsoleColor.Red);
+                            drive.GameEnded = true;
+                        } else if (reaction == "1") {
+                            if (!drive.UseTimeout("Avoid Clock Runoff")) {
+                                if (drive.CurrentDown == 4) {
+                                    Msg($"No timeouts left! On 4th down, {homeTeam.QB} waves off the spike and calls an emergency pass at the line!", ConsoleColor.Yellow);
+                                    drive.TimeRemaining -= 2; // Brief scramble to get set before the snap
+
+                                    if (drive.TimeRemaining > 0) {
+                                        string emergencyCoverage = (_rng.Next(1, 101) <= 50) ? "All-Out Blitz" : "Prevent Pass Coverage";
+                                        Play emergencyPass = new PassPlay(homeTeam, drive.YardLine);
+                                        PlayResult emergencyResult = emergencyPass.ExecutePlay(emergencyCoverage);
+                                        drive.ApplyPlayResult(emergencyResult);
+                                    }
+                                } else if (drive.TimeRemaining <= 5) {
+                                    Msg($"No timeouts left! Confusion erupts at the line—{homeTeam.QB} frantically signals for a timeout, realizes too late, and the clock hits 0:00 before he can spike it!", ConsoleColor.Red);
+                                    drive.TimeRemaining = 0;
+                                    drive.GameEnded = true;
+                                } else {
+                                    Msg($"No timeouts left! {homeTeam.QB} is screaming at you from the field after spiking the ball!", ConsoleColor.Red);
+                                    drive.SpikeBall(5);
+                                }
+                            }
+                        } else if (reaction == "2") {
+                            drive.SpikeBall(2);
+                        } else {
+                            Msg($"{homeTeam.City} hurries to the line of scrimmage!", ConsoleColor.Red);
+                        }
+
+                        if (!drive.GameEnded && drive.TimeRemaining <= 0) {
+                            Msg($"\n>> The clock runs out before {homeTeam.City} can snap the ball!", ConsoleColor.Red);
+                            drive.GameEnded = true;
+                        }
                     }
                 }
-            }
 
-            // Dramatic Finale:
+                // Dramatic Finale:
 
-            if (earlyFieldGoal && drive.HomeScore > drive.AwayScore && drive.TimeRemaining > 0) {
-                RunKickoffReturnDrama(drive);
-            }
+                if (earlyFieldGoal && drive.HomeScore > drive.AwayScore && drive.TimeRemaining > 0) {
+                    RunKickoffReturnDrama(drive);
+                }
 
-            Console.WriteLine("\n==================================================================");
-            Console.WriteLine("                         FINAL SCORE                              ");
-            Console.WriteLine($"             {drive.HomeTeam.Name}: {drive.HomeScore}  |  {drive.AwayTeam.Name}: {drive.AwayScore}");
-            Console.WriteLine("==================================================================");
+                Console.WriteLine("\n==================================================================");
+                Console.WriteLine("                         FINAL SCORE                              ");
+                Console.WriteLine($"             {drive.HomeTeam.Name}: {drive.HomeScore}  |  {drive.AwayTeam.Name}: {drive.AwayScore}");
+                Console.WriteLine("==================================================================");
 
-            if (drive.HomeScore > drive.AwayScore) {
-                Msg($"VICTORY! The {homeTeam.Name} pull off the dramatic red-zone comeback!");
-            } else {
-                Msg($"DEFEAT. The {homeTeam.Name} fall short in the final seconds.");
+                if (drive.HomeScore > drive.AwayScore) {
+                    Msg($"VICTORY! The {homeTeam.Name} pull off the dramatic red-zone comeback!");
+                } else {
+                    Msg($"DEFEAT. The {homeTeam.Name} fall short in the final seconds.");
+                }
+
+                string playAgain;
+                while (true) {
+                    Console.Write("Play again? (y/n): ");
+                    playAgain = (Console.ReadLine() ?? string.Empty).Trim().ToUpper();
+                    if (playAgain == "Y" || playAgain == "N") {
+                        break;
+                    }
+                    Msg("Invalid selection. Please enter 'Y' or 'N'.");
+                }
+
+                if (playAgain == "N") {
+                    break;
+                }
+                Console.WriteLine();
             }
 
             Msg("\nPress any key to exit...");
