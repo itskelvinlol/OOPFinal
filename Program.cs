@@ -202,7 +202,6 @@ namespace OOPFinal {
                 } else {
                     broadcastMsg($"Clock stops on the change of possession with 0:{drive.TimeRemaining:D2} left!", 1400);
                     WatchDefensiveStand(drive, 52); // Tackled at their own 48-yard line (52 yds to end zone)
-                    drive.GameEnded = false;
                 }
             }
         }
@@ -308,6 +307,7 @@ namespace OOPFinal {
             Console.ForegroundColor = color;
             Console.WriteLine(message);
             Console.ResetColor();
+            Console.Out.Flush();
         }
 
         public static void broadcastMsg(string msg, int delay = 1300) {
